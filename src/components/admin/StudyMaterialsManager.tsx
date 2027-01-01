@@ -77,7 +77,17 @@ export function StudyMaterialsManager({
   const [savingResource, setSavingResource] = useState(false);
 
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [sessionExpired, setSessionExpired] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+
+  function handleApiFailure(status: number, payload: { error?: { message?: string } }, fallback: string) {
+    if (status === 401) {
+      setSessionExpired(true);
+      setErrorMessage("Your administrator session expired. Please sign in again.");
+      return;
+    }
+    setErrorMessage(payload?.error?.message || fallback);
+  }
 
   const subjectChapters = useMemo(
     () =>
@@ -162,7 +172,7 @@ export function StudyMaterialsManager({
       });
       const payload = await res.json();
       if (!res.ok || !payload.ok) {
-        setErrorMessage(payload?.error?.message || "Unable to save chapter.");
+        handleApiFailure(res.status, payload, "Unable to save chapter.");
         return;
       }
 
@@ -250,7 +260,7 @@ export function StudyMaterialsManager({
       const res = await fetch(url, { method, body: fd });
       const payload = await res.json();
       if (!res.ok || !payload.ok) {
-        setErrorMessage(payload?.error?.message || "Unable to save study resource.");
+        handleApiFailure(res.status, payload, "Unable to save study resource.");
         return;
       }
 
@@ -325,8 +335,16 @@ export function StudyMaterialsManager({
         </div>
       )}
       {errorMessage && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900 dark:border-red-800 dark:bg-red-950/50 dark:text-red-200">
-          {errorMessage}
+        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900 dark:border-red-800 dark:bg-red-950/50 dark:text-red-200 flex flex-wrap items-center justify-between gap-3">
+          <span>{errorMessage}</span>
+          {sessionExpired && (
+            <a
+              href="/admin/login"
+              className="rounded bg-[#9E142C] px-3 py-1 text-xs font-semibold text-white hover:bg-[#7F0F23]"
+            >
+              Sign In Again
+            </a>
+          )}
         </div>
       )}
 

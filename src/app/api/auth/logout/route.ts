@@ -9,7 +9,7 @@ export async function POST(request: Request) {
 
   if (isSupabaseConfigured()) {
     const supabase = await createServerSupabaseClient();
-    await supabase.auth.signOut();
+    await supabase.auth.signOut({ scope: "local" });
   }
 
   return jsonOk({ loggedOut: true });

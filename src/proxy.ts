@@ -70,13 +70,13 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  // Refresh session cookie for admin routes; actual admin role enforcement happens in requireAdminPage/requireAdminApi.
-  if (pathname.startsWith("/admin")) {
+  // Refresh session cookie for admin pages and admin API routes; actual admin role enforcement happens in requireAdminPage/requireAdminApi.
+  if (pathname.startsWith("/admin") || pathname.startsWith("/api/admin")) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
 
-    if (!user && pathname !== "/admin/login") {
+    if (!user && pathname.startsWith("/admin") && pathname !== "/admin/login") {
       const loginUrl = request.nextUrl.clone();
       loginUrl.pathname = "/admin/login";
       return applySecurityHeaders(NextResponse.redirect(loginUrl));
