@@ -1,0 +1,93 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { createServerClient } from "@supabase/ssr";
+import { isSupabaseConfigured } from "@/lib/env";
+
+function applySecurityHeaders(response: NextResponse): NextResponse {
+  const supabaseOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL
+    ? (() => {
+        try {
+          return new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin;
+        } catch {
+          return "";
+        }
+      })()
+    : "";
+
+  const cspDirectives = [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline'",
+    `img-src 'self' data: blob: ${supabaseOrigin} https://*.supabase.co`,
+    "font-src 'self' data:",
+    `connect-src 'self' ${supabaseOrigin} https://*.supabase.co`,
+    "frame-src 'self' https://www.google.com https://maps.google.com",
+    "object-src 'self' blob:",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join("; ");
+
+  response.headers.set("X-Frame-Options", "DENY");
+  response.headers.set("X-Content-Type-Options", "nosniff");
+  response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  response.headers.set("Content-Security-Policy", cspDirectives);
+  return response;
+}
+
+export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  let response = NextResponse.next({
+    request: {
+      headers: request.headers,
+    },
+  });
+
+  if (!isSupabaseConfigured()) {
+    return applySecurityHeaders(response);
+  }
+
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+
+  const supabase = createServerClient(url, anonKey, {
+    cookies: {
+      getAll() {
+        return request.cookies.getAll();
+      },
+      setAll(cookiesToSet) {
+        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+        response = NextResponse.next({
+          request: {
+            headers: request.headers,
+          },
+        });
+        cookiesToSet.forEach(({ name, value, options }) =>
+          response.cookies.set(name, value, options)
+        );
+      },
+    },
+  });
+
+  // Refresh session cookie for admin routes; actual admin role enforcement happens in requireAdminPage/requireAdminApi.
+  if (pathname.startsWith("/admin")) {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user && pathname !== "/admin/login") {
+      const loginUrl = request.nextUrl.clone();
+      loginUrl.pathname = "/admin/login";
+      return applySecurityHeaders(NextResponse.redirect(loginUrl));
+    }
+  }
+
+  return applySecurityHeaders(response);
+}
+
+export const config = {
+  matcher: [
+    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+  ],
+};

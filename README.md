@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FUTURE ACADEMY — Coaching & Digital Learning Platform
 
-## Getting Started
+Production web application for **FUTURE ACADEMY** (Classes 9–12 Mathematics & Science), built with Next.js (App Router), TypeScript, Tailwind CSS, and Supabase (PostgreSQL, Auth, Storage).
 
-First, run the development server:
+## Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Node.js 22+
+- A Supabase project (PostgreSQL, Auth, and Storage enabled)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup Instructions
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Install dependencies**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   npm install
+   ```
 
-## Learn More
+2. **Configure environment variables**
 
-To learn more about Next.js, take a look at the following resources:
+   Copy `.env.example` to `.env.local` and fill in your Supabase project credentials:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY`
+   - `NEXT_PUBLIC_SITE_URL`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **Apply database migrations**
 
-## Deploy on Vercel
+   Run the SQL migrations in `supabase/migrations/` in order against your Supabase PostgreSQL database (via Supabase CLI `supabase db push` or the Supabase SQL Editor):
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   - `supabase/migrations/20270101000001_initial_schema.sql`
+   - `supabase/migrations/20270101000002_seed_core_data.sql`
+   - `supabase/migrations/20270101000003_role_grants.sql`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. **Provision the initial administrator account**
+
+   There is no public admin registration page. Create the initial `super_admin` account via the secure CLI script (password must be at least 12 characters with uppercase, lowercase, and numbers):
+
+   ```bash
+   npm run provision-admin -- --email admin@yourdomain.com --password "YourStrongPassword123" --name "Academy Administrator"
+   ```
+
+5. **Run verification & production build**
+
+   ```bash
+   npm run typecheck
+   npm run lint
+   npm test
+   npm run build
+   ```
+
+6. **Configure institute details**
+
+   Sign in at `/admin/login` and configure Academy Name, Logo, About Us, Phone, WhatsApp Number, Address, Google Maps location, and Operating Hours under **Website Settings**.
