@@ -2,7 +2,10 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { isSupabaseConfigured } from "@/lib/env";
 
-function applySecurityHeaders(response: NextResponse): NextResponse {
+function applySecurityHeaders(
+  response: NextResponse,
+  options?: { allowSameOriginFrame?: boolean }
+): NextResponse {
   const supabaseOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL
     ? (() => {
         try {
@@ -12,6 +15,10 @@ function applySecurityHeaders(response: NextResponse): NextResponse {
         }
       })()
     : "";
+
+  const frameAncestors = options?.allowSameOriginFrame
+    ? "frame-ancestors 'self'"
+    : "frame-ancestors 'none'";
 
   const cspDirectives = [
     "default-src 'self'",
@@ -24,10 +31,13 @@ function applySecurityHeaders(response: NextResponse): NextResponse {
     "object-src 'self' blob:",
     "base-uri 'self'",
     "form-action 'self'",
-    "frame-ancestors 'none'",
+    frameAncestors,
   ].join("; ");
 
-  response.headers.set("X-Frame-Options", "DENY");
+  response.headers.set(
+    "X-Frame-Options",
+    options?.allowSameOriginFrame ? "SAMEORIGIN" : "DENY"
+  );
   response.headers.set("X-Content-Type-Options", "nosniff");
   response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
@@ -37,6 +47,7 @@ function applySecurityHeaders(response: NextResponse): NextResponse {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const allowSameOriginFrame = /^\/api\/resources\/[^/]+\/file$/.test(pathname);
 
   let response = NextResponse.next({
     request: {
@@ -45,7 +56,7 @@ export async function proxy(request: NextRequest) {
   });
 
   if (!isSupabaseConfigured()) {
-    return applySecurityHeaders(response);
+    return applySecurityHeaders(response, { allowSameOriginFrame });
   }
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
@@ -79,11 +90,13 @@ export async function proxy(request: NextRequest) {
     if (!user && pathname.startsWith("/admin") && pathname !== "/admin/login") {
       const loginUrl = request.nextUrl.clone();
       loginUrl.pathname = "/admin/login";
-      return applySecurityHeaders(NextResponse.redirect(loginUrl));
+      return applySecurityHeaders(NextResponse.redirect(loginUrl), {
+        allowSameOriginFrame,
+      });
     }
   }
 
-  return applySecurityHeaders(response);
+  return applySecurityHeaders(response, { allowSameOriginFrame });
 }
 
 export const config = {
