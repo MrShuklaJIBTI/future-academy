@@ -309,6 +309,16 @@ export function StudyMaterialsManager({
 
   return (
     <div className="space-y-6">
+      <div className="rounded-lg border border-teal-200 bg-teal-50/70 px-4 py-3 text-xs text-slate-700 dark:border-teal-900 dark:bg-teal-950/35 dark:text-slate-300">
+        <strong className="text-[#084C5C] dark:text-teal-300">
+          Academy Study Materials:
+        </strong>{" "}
+        Create your own chapters and upload FUTURE ACADEMY&apos;s own PDFs (Chapter
+        Notes, Important Formulas, Solved Examples, Practice Questions). Official NCERT
+        textbook PDFs are already provided separately via the{" "}
+        <strong>NCERT Books (Chapter PDF)</strong> finder on the public portal.
+      </div>
+
       {statusMessage && (
         <div className="rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200">
           {statusMessage}
@@ -404,30 +414,17 @@ export function StudyMaterialsManager({
                 />
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    NCERT Note
-                  </label>
-                  <input
-                    type="text"
-                    value={ncertNote}
-                    onChange={(e) => setNcertNote(e.target.value)}
-                    placeholder="NCERT Ch. 4 Reference"
-                    className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-[#0D1824] dark:text-slate-100"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Official NCERT URL
-                  </label>
-                  <input
-                    type="url"
-                    value={ncertUrl}
-                    onChange={(e) => setNcertUrl(e.target.value)}
-                    className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-[#0D1824] dark:text-slate-100"
-                  />
-                </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Syllabus Topic Note (Optional)
+                </label>
+                <input
+                  type="text"
+                  value={ncertNote}
+                  onChange={(e) => setNcertNote(e.target.value)}
+                  placeholder="e.g., Covers Exercise 4.1 to 4.4"
+                  className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-[#0D1824] dark:text-slate-100"
+                />
               </div>
 
               <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-800 dark:text-slate-200 cursor-pointer">
@@ -586,40 +583,40 @@ export function StudyMaterialsManager({
                     />
                   </div>
 
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                        {editingResourceId
-                          ? "Replace PDF File (Optional, max 20 MB)"
-                          : "PDF File (Max 20 MB)"}
-                      </label>
-                      <label className="flex items-center gap-2 rounded-md border border-dashed border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-700 cursor-pointer hover:bg-slate-100 dark:border-slate-700 dark:bg-[#0D1824] dark:text-slate-200 dark:hover:bg-[#162739]">
-                        <Upload className="h-4 w-4 text-[#084C5C] dark:text-teal-300 shrink-0" />
-                        <span className="truncate">
-                          {resFile ? resFile.name : "Choose .pdf file..."}
-                        </span>
-                        <input
-                          type="file"
-                          accept="application/pdf,.pdf"
-                          onChange={(e) => setResFile(e.target.files?.[0] || null)}
-                          className="hidden"
-                        />
-                      </label>
-                    </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                      {editingResourceId
+                        ? "Replace Academy PDF File (Optional, max 20 MB)"
+                        : "Upload Academy PDF File (Max 20 MB)"}
+                    </label>
+                    <label className="flex items-center gap-2 rounded-md border border-dashed border-[#084C5C]/50 bg-teal-50/40 px-3.5 py-2.5 text-xs font-medium text-slate-800 cursor-pointer hover:bg-teal-50 dark:border-teal-700 dark:bg-[#0D1824] dark:text-slate-100 dark:hover:bg-[#162739]">
+                      <Upload className="h-4 w-4 text-[#084C5C] dark:text-teal-300 shrink-0" />
+                      <span className="truncate">
+                        {resFile ? resFile.name : "Choose your .pdf notes / sheet..."}
+                      </span>
+                      <input
+                        type="file"
+                        accept="application/pdf,.pdf"
+                        onChange={(e) => setResFile(e.target.files?.[0] || null)}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
 
+                  {resType === "additional_resources" && (
                     <div>
                       <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                        External Official URL (Optional)
+                        External Reference URL (Optional, only if no PDF uploaded)
                       </label>
                       <input
                         type="url"
                         value={resExternalUrl}
                         onChange={(e) => setResExternalUrl(e.target.value)}
-                        placeholder="https://ncert.nic.in/textbook.php"
+                        placeholder="https://..."
                         className={INPUT_CLASS}
                       />
                     </div>
-                  </div>
+                  )}
 
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                     <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-800 dark:text-slate-200 cursor-pointer">

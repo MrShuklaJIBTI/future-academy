@@ -122,18 +122,17 @@ export function StudyMaterialExplorer({
 
   return (
     <div className="space-y-6">
-      {/* NCERT Compliance Notice */}
+      {/* Separate NCERT Textbook Finder Bar */}
       <div className="rounded-lg border border-teal-200 bg-teal-50/70 p-4 sm:p-5 dark:border-teal-900 dark:bg-teal-950/35">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
             <p className="text-sm font-bold text-[#084C5C] dark:text-teal-300">
-              NCERT Syllabus Alignment &amp; Copyright Notice
+              Official NCERT Textbooks vs. FUTURE ACADEMY Study Material
             </p>
             <p className="text-sm text-slate-700 dark:text-slate-300">
-              All study notes, formula sheets, and solved examples listed here are original
-              resources prepared by FUTURE ACADEMY aligned with NCERT concepts. Official
-              NCERT textbooks are hosted on the official NCERT portal and are never
-              redistributed here.
+              Below are original PDF notes, formula sheets, solved examples, and practice
+              sheets created and uploaded by FUTURE ACADEMY. Need the official NCERT
+              textbook chapter PDF? Use the NCERT Books finder button.
             </p>
           </div>
           <NcertBooksModalButton label="NCERT Books (Chapter PDF)" variant="outline" />
@@ -317,20 +316,10 @@ export function StudyMaterialExplorer({
                     )}
                     {chapter.ncert_reference_note && (
                       <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                        NCERT Reference: {chapter.ncert_reference_note}
+                        Syllabus Reference: {chapter.ncert_reference_note}
                       </p>
                     )}
                   </div>
-
-                  <a
-                    href={chapter.ncert_official_url || "https://ncert.nic.in/textbook.php"}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#111D2B] dark:text-slate-200 dark:hover:bg-[#1A2B3E]"
-                  >
-                    Official NCERT Chapter Link
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
                 </div>
 
                 {chapterResources.length === 0 ? (
