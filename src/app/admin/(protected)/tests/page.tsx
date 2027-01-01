@@ -37,8 +37,10 @@ export default async function AdminTestsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#0B1F44]">Online MCQ Tests</h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <h1 className="text-2xl font-bold text-[#084C5C] dark:text-teal-300">
+          Online MCQ Tests
+        </h1>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
           Create chapter tests, author 4-option MCQ questions with explanations, publish
           to students, and review submitted attempts.
         </p>

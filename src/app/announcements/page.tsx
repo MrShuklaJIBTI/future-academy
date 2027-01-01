@@ -13,10 +13,14 @@ export const metadata: Metadata = {
 };
 
 const CATEGORY_STYLES: Record<string, string> = {
-  holiday: "bg-red-50 text-[#C81E2B] border-red-200",
-  exam: "bg-blue-50 text-[#1E40AF] border-blue-200",
-  admission: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  general: "bg-slate-100 text-slate-700 border-slate-200",
+  holiday:
+    "bg-rose-50 text-[#9E142C] border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800",
+  exam:
+    "bg-teal-50 text-[#084C5C] border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800",
+  admission:
+    "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800",
+  general:
+    "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700",
 };
 
 async function AnnouncementsContent() {
@@ -29,24 +33,24 @@ async function AnnouncementsContent() {
   return (
     <>
       <SiteHeader academyName={settings.academy_name} logoUrl={settings.logo_url} />
-      <main id="main-content" className="flex-1 bg-slate-50 py-10">
+      <main id="main-content" className="flex-1 bg-slate-50 py-10 dark:bg-[#0D1824]">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
-            <h1 className="text-2xl font-bold text-[#0B1F44] sm:text-3xl">
+            <h1 className="text-2xl font-bold text-[#084C5C] dark:text-teal-300 sm:text-3xl">
               Notices &amp; Holiday Announcements
             </h1>
-            <p className="mt-2 text-sm text-slate-600 sm:text-base">
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 sm:text-base">
               Active academic notices, holiday schedules, and batch announcements.
             </p>
           </div>
 
           {announcements.length === 0 ? (
-            <div className="rounded-lg border border-slate-200 bg-white p-8 text-center">
+            <div className="rounded-lg border border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-[#111D2B]">
               <Bell className="mx-auto h-8 w-8 text-slate-400" />
-              <h2 className="mt-3 text-base font-bold text-[#0B1F44]">
+              <h2 className="mt-3 text-base font-bold text-[#084C5C] dark:text-teal-300">
                 No Active Announcements Right Now
               </h2>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
                 Holiday notices and institute updates published by the administrator will
                 appear here automatically.
               </p>
@@ -56,7 +60,7 @@ async function AnnouncementsContent() {
               {announcements.map((item) => (
                 <article
                   key={item.id}
-                  className="rounded-lg border border-slate-200 bg-white p-6"
+                  className="rounded-lg border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#111D2B]"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
@@ -66,7 +70,7 @@ async function AnnouncementsContent() {
                     >
                       {item.category === "holiday" ? "Holiday Notice" : item.category}
                     </span>
-                    <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                    <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
                       <Calendar className="h-3.5 w-3.5" />
                       <span>
                         Published:{" "}
@@ -88,8 +92,10 @@ async function AnnouncementsContent() {
                       )}
                     </div>
                   </div>
-                  <h2 className="mt-3 text-lg font-bold text-[#0B1F44]">{item.title}</h2>
-                  <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700">
+                  <h2 className="mt-3 text-lg font-bold text-[#084C5C] dark:text-teal-300">
+                    {item.title}
+                  </h2>
+                  <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                     {item.content}
                   </p>
                 </article>
@@ -107,8 +113,8 @@ export default function AnnouncementsPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-slate-50 p-8">
-          <div className="mx-auto max-w-5xl h-64 animate-pulse rounded-lg bg-slate-200" />
+        <div className="min-h-screen bg-slate-50 dark:bg-[#0D1824] p-8">
+          <div className="mx-auto max-w-5xl h-64 animate-pulse rounded-lg bg-slate-200 dark:bg-slate-800" />
         </div>
       }
     >

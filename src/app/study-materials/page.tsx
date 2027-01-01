@@ -22,13 +22,13 @@ async function StudyMaterialContent() {
   return (
     <>
       <SiteHeader academyName={settings.academy_name} logoUrl={settings.logo_url} />
-      <main id="main-content" className="flex-1 bg-slate-50 py-10">
+      <main id="main-content" className="flex-1 bg-slate-50 py-10 dark:bg-[#0D1824]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
-            <h1 className="text-2xl font-bold text-[#0B1F44] sm:text-3xl">
+            <h1 className="text-2xl font-bold text-[#084C5C] dark:text-teal-300 sm:text-3xl">
               Study Material Portal
             </h1>
-            <p className="mt-2 text-sm text-slate-600 sm:text-base">
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 sm:text-base">
               Organised by Class → Subject → Chapter → Study Resources for Classes 9 to
               12.
             </p>
@@ -52,8 +52,8 @@ export default function StudyMaterialsPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-slate-50 p-8">
-          <div className="mx-auto max-w-7xl h-64 animate-pulse rounded-lg bg-slate-200" />
+        <div className="min-h-screen bg-slate-50 dark:bg-[#0D1824] p-8">
+          <div className="mx-auto max-w-7xl h-64 animate-pulse rounded-lg bg-slate-200 dark:bg-slate-800" />
         </div>
       }
     >

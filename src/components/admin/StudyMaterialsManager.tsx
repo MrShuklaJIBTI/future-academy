@@ -33,6 +33,9 @@ const RESOURCE_TYPES: Array<{ value: StudyResourceType; label: string }> = [
   { value: "additional_resources", label: "Additional Resources" },
 ];
 
+const INPUT_CLASS =
+  "w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-[#0D1824] dark:text-slate-100";
+
 export function StudyMaterialsManager({
   classes,
   subjects,
@@ -55,7 +58,6 @@ export function StudyMaterialsManager({
     initialChapters[0]?.id || ""
   );
 
-  // Chapter form
   const [editingChapterId, setEditingChapterId] = useState<string | null>(null);
   const [chapterNumber, setChapterNumber] = useState("1");
   const [chapterTitle, setChapterTitle] = useState("");
@@ -65,7 +67,6 @@ export function StudyMaterialsManager({
   const [chapterPublished, setChapterPublished] = useState(true);
   const [savingChapter, setSavingChapter] = useState(false);
 
-  // Resource form
   const [editingResourceId, setEditingResourceId] = useState<string | null>(null);
   const [resTitle, setResTitle] = useState("");
   const [resDesc, setResDesc] = useState("");
@@ -309,26 +310,25 @@ export function StudyMaterialsManager({
   return (
     <div className="space-y-6">
       {statusMessage && (
-        <div className="rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+        <div className="rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200">
           {statusMessage}
         </div>
       )}
       {errorMessage && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">
+        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900 dark:border-red-800 dark:bg-red-950/50 dark:text-red-200">
           {errorMessage}
         </div>
       )}
 
-      {/* Class & Subject Selector */}
-      <div className="rounded-lg border border-slate-200 bg-white p-4 grid gap-4 sm:grid-cols-2">
+      <div className="rounded-lg border border-slate-200 bg-white p-4 grid gap-4 sm:grid-cols-2 dark:border-slate-800 dark:bg-[#111D2B]">
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">
+          <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
             Select Class
           </label>
           <select
             value={selectedClassId}
             onChange={(e) => handleClassChange(e.target.value)}
-            className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm"
+            className={INPUT_CLASS}
           >
             {classes.map((c) => (
               <option key={c.id} value={c.id}>
@@ -339,13 +339,13 @@ export function StudyMaterialsManager({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">
+          <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
             Select Subject
           </label>
           <select
             value={selectedSubjectId}
             onChange={(e) => handleSubjectChange(e.target.value)}
-            className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm"
+            className={INPUT_CLASS}
           >
             {availableSubjects.map((s) => (
               <option key={s.id} value={s.id}>
@@ -357,16 +357,15 @@ export function StudyMaterialsManager({
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Left: Chapters */}
         <section className="lg:col-span-5 space-y-4">
-          <div className="rounded-lg border border-slate-200 bg-white p-5">
-            <h2 className="text-base font-bold text-[#0B1F44]">
+          <div className="rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#111D2B]">
+            <h2 className="text-base font-bold text-[#084C5C] dark:text-teal-300">
               {editingChapterId ? "Edit Chapter" : "Add New Chapter"}
             </h2>
             <form onSubmit={handleSaveChapter} className="mt-4 space-y-3">
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Ch. No.
                   </label>
                   <input
@@ -375,11 +374,11 @@ export function StudyMaterialsManager({
                     required
                     value={chapterNumber}
                     onChange={(e) => setChapterNumber(e.target.value)}
-                    className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                    className={INPUT_CLASS}
                   />
                 </div>
                 <div className="col-span-2">
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Chapter Title
                   </label>
                   <input
@@ -388,26 +387,26 @@ export function StudyMaterialsManager({
                     value={chapterTitle}
                     onChange={(e) => setChapterTitle(e.target.value)}
                     placeholder="e.g., Quadratic Equations"
-                    className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                    className={INPUT_CLASS}
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Description
                 </label>
                 <textarea
                   rows={2}
                   value={chapterDesc}
                   onChange={(e) => setChapterDesc(e.target.value)}
-                  className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                  className={INPUT_CLASS}
                 />
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     NCERT Note
                   </label>
                   <input
@@ -415,28 +414,28 @@ export function StudyMaterialsManager({
                     value={ncertNote}
                     onChange={(e) => setNcertNote(e.target.value)}
                     placeholder="NCERT Ch. 4 Reference"
-                    className="w-full rounded-md border border-slate-300 px-3 py-2 text-xs"
+                    className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-[#0D1824] dark:text-slate-100"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Official NCERT URL
                   </label>
                   <input
                     type="url"
                     value={ncertUrl}
                     onChange={(e) => setNcertUrl(e.target.value)}
-                    className="w-full rounded-md border border-slate-300 px-3 py-2 text-xs"
+                    className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-[#0D1824] dark:text-slate-100"
                   />
                 </div>
               </div>
 
-              <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-800 cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-800 dark:text-slate-200 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={chapterPublished}
                   onChange={(e) => setChapterPublished(e.target.checked)}
-                  className="h-4 w-4 accent-[#1E40AF]"
+                  className="h-4 w-4 accent-[#084C5C]"
                 />
                 Published to Students
               </label>
@@ -445,7 +444,7 @@ export function StudyMaterialsManager({
                 <button
                   type="submit"
                   disabled={savingChapter || !selectedSubjectId}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-md bg-[#0B1F44] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1E40AF] disabled:opacity-60 cursor-pointer"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-md bg-[#084C5C] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0A687C] disabled:opacity-60 cursor-pointer"
                 >
                   {savingChapter ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -458,7 +457,7 @@ export function StudyMaterialsManager({
                   <button
                     type="button"
                     onClick={resetChapterForm}
-                    className="rounded-md border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 cursor-pointer"
+                    className="rounded-md border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200 cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -467,23 +466,23 @@ export function StudyMaterialsManager({
             </form>
           </div>
 
-          <div className="rounded-lg border border-slate-200 bg-white overflow-hidden">
-            <div className="border-b border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-[#0B1F44]">
+          <div className="rounded-lg border border-slate-200 bg-white overflow-hidden dark:border-slate-800 dark:bg-[#111D2B]">
+            <div className="border-b border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-[#084C5C] dark:border-slate-800 dark:bg-[#0D1824] dark:text-teal-300">
               Chapters ({subjectChapters.length})
             </div>
             {subjectChapters.length === 0 ? (
-              <p className="p-4 text-sm text-slate-500">
+              <p className="p-4 text-sm text-slate-500 dark:text-slate-400">
                 No chapters created for this subject yet.
               </p>
             ) : (
-              <ul className="divide-y divide-slate-200">
+              <ul className="divide-y divide-slate-200 dark:divide-slate-800">
                 {subjectChapters.map((ch) => {
                   const isActive = activeChapter?.id === ch.id;
                   return (
                     <li
                       key={ch.id}
                       className={`p-4 flex items-center justify-between gap-3 ${
-                        isActive ? "bg-blue-50/70" : ""
+                        isActive ? "bg-teal-50/70 dark:bg-teal-950/35" : ""
                       }`}
                     >
                       <button
@@ -491,10 +490,10 @@ export function StudyMaterialsManager({
                         onClick={() => setSelectedChapterId(ch.id)}
                         className="text-left flex-1 min-w-0 cursor-pointer"
                       >
-                        <p className="text-sm font-bold text-[#0B1F44] truncate">
+                        <p className="text-sm font-bold text-[#084C5C] dark:text-teal-300 truncate">
                           Ch. {ch.chapter_number}: {ch.title}
                         </p>
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
                           {ch.is_published ? "Published" : "Draft (Hidden)"}
                         </p>
                       </button>
@@ -504,7 +503,7 @@ export function StudyMaterialsManager({
                           type="button"
                           onClick={() => startEditChapter(ch)}
                           aria-label={`Edit ${ch.title}`}
-                          className="p-1.5 text-[#1E40AF] hover:bg-blue-100 rounded cursor-pointer"
+                          className="p-1.5 text-[#084C5C] hover:bg-teal-100 dark:text-teal-300 dark:hover:bg-teal-950 rounded cursor-pointer"
                         >
                           <Pencil className="h-3.5 w-3.5" />
                         </button>
@@ -512,7 +511,7 @@ export function StudyMaterialsManager({
                           type="button"
                           onClick={() => void handleDeleteChapter(ch.id)}
                           aria-label={`Delete ${ch.title}`}
-                          className="p-1.5 text-[#C81E2B] hover:bg-red-100 rounded cursor-pointer"
+                          className="p-1.5 text-[#9E142C] hover:bg-red-100 dark:text-rose-400 dark:hover:bg-rose-950 rounded cursor-pointer"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -525,17 +524,16 @@ export function StudyMaterialsManager({
           </div>
         </section>
 
-        {/* Right: Resources inside active chapter */}
         <section className="lg:col-span-7 space-y-4">
           {!activeChapter ? (
-            <div className="rounded-lg border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
+            <div className="rounded-lg border border-slate-200 bg-white p-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-[#111D2B] dark:text-slate-400">
               Create or select a chapter on the left to upload PDF study notes and
               resources.
             </div>
           ) : (
             <>
-              <div className="rounded-lg border border-slate-200 bg-white p-5">
-                <h2 className="text-base font-bold text-[#0B1F44]">
+              <div className="rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#111D2B]">
+                <h2 className="text-base font-bold text-[#084C5C] dark:text-teal-300">
                   {editingResourceId
                     ? "Edit Study Resource"
                     : `Upload Study Resource — Ch. ${activeChapter.chapter_number}: ${activeChapter.title}`}
@@ -544,7 +542,7 @@ export function StudyMaterialsManager({
                 <form onSubmit={handleSaveResource} className="mt-4 space-y-3">
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                         Resource Title
                       </label>
                       <input
@@ -553,11 +551,11 @@ export function StudyMaterialsManager({
                         value={resTitle}
                         onChange={(e) => setResTitle(e.target.value)}
                         placeholder="e.g., Chapter 1 Complete Notes"
-                        className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                        className={INPUT_CLASS}
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                         Category
                       </label>
                       <select
@@ -565,7 +563,7 @@ export function StudyMaterialsManager({
                         onChange={(e) =>
                           setResType(e.target.value as StudyResourceType)
                         }
-                        className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm"
+                        className={INPUT_CLASS}
                       >
                         {RESOURCE_TYPES.map((t) => (
                           <option key={t.value} value={t.value}>
@@ -577,26 +575,26 @@ export function StudyMaterialsManager({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                       Description (Optional)
                     </label>
                     <textarea
                       rows={2}
                       value={resDesc}
                       onChange={(e) => setResDesc(e.target.value)}
-                      className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                      className={INPUT_CLASS}
                     />
                   </div>
 
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                         {editingResourceId
                           ? "Replace PDF File (Optional, max 20 MB)"
                           : "PDF File (Max 20 MB)"}
                       </label>
-                      <label className="flex items-center gap-2 rounded-md border border-dashed border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-700 cursor-pointer hover:bg-slate-100">
-                        <Upload className="h-4 w-4 text-[#1E40AF] shrink-0" />
+                      <label className="flex items-center gap-2 rounded-md border border-dashed border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-700 cursor-pointer hover:bg-slate-100 dark:border-slate-700 dark:bg-[#0D1824] dark:text-slate-200 dark:hover:bg-[#162739]">
+                        <Upload className="h-4 w-4 text-[#084C5C] dark:text-teal-300 shrink-0" />
                         <span className="truncate">
                           {resFile ? resFile.name : "Choose .pdf file..."}
                         </span>
@@ -610,7 +608,7 @@ export function StudyMaterialsManager({
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                         External Official URL (Optional)
                       </label>
                       <input
@@ -618,18 +616,18 @@ export function StudyMaterialsManager({
                         value={resExternalUrl}
                         onChange={(e) => setResExternalUrl(e.target.value)}
                         placeholder="https://ncert.nic.in/textbook.php"
-                        className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                        className={INPUT_CLASS}
                       />
                     </div>
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                    <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-800 cursor-pointer">
+                    <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-800 dark:text-slate-200 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={resPublished}
                         onChange={(e) => setResPublished(e.target.checked)}
-                        className="h-4 w-4 accent-[#1E40AF]"
+                        className="h-4 w-4 accent-[#084C5C]"
                       />
                       Publish Immediately
                     </label>
@@ -639,7 +637,7 @@ export function StudyMaterialsManager({
                         <button
                           type="button"
                           onClick={resetResourceForm}
-                          className="rounded-md border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 cursor-pointer"
+                          className="rounded-md border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200 cursor-pointer"
                         >
                           Cancel
                         </button>
@@ -647,7 +645,7 @@ export function StudyMaterialsManager({
                       <button
                         type="submit"
                         disabled={savingResource}
-                        className="inline-flex items-center gap-2 rounded-md bg-[#C81E2B] px-5 py-2 text-sm font-semibold text-white hover:bg-[#A61722] disabled:opacity-60 cursor-pointer"
+                        className="inline-flex items-center gap-2 rounded-md bg-[#9E142C] px-5 py-2 text-sm font-semibold text-white hover:bg-[#7F0F23] disabled:opacity-60 cursor-pointer"
                       >
                         {savingResource && <Loader2 className="h-4 w-4 animate-spin" />}
                         {editingResourceId ? "Save Changes" : "Upload Resource"}
@@ -657,16 +655,16 @@ export function StudyMaterialsManager({
                 </form>
               </div>
 
-              <div className="rounded-lg border border-slate-200 bg-white overflow-hidden">
-                <div className="border-b border-slate-200 bg-slate-50 px-5 py-3 text-sm font-bold text-[#0B1F44]">
+              <div className="rounded-lg border border-slate-200 bg-white overflow-hidden dark:border-slate-800 dark:bg-[#111D2B]">
+                <div className="border-b border-slate-200 bg-slate-50 px-5 py-3 text-sm font-bold text-[#084C5C] dark:border-slate-800 dark:bg-[#0D1824] dark:text-teal-300">
                   Chapter Resources ({chapterResources.length})
                 </div>
                 {chapterResources.length === 0 ? (
-                  <p className="p-5 text-sm text-slate-500">
+                  <p className="p-5 text-sm text-slate-500 dark:text-slate-400">
                     No resources attached to this chapter yet.
                   </p>
                 ) : (
-                  <ul className="divide-y divide-slate-200">
+                  <ul className="divide-y divide-slate-200 dark:divide-slate-800">
                     {chapterResources.map((r) => (
                       <li
                         key={r.id}
@@ -674,8 +672,8 @@ export function StudyMaterialsManager({
                       >
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <FileText className="h-4 w-4 text-[#1E40AF] shrink-0" />
-                            <p className="text-sm font-semibold text-slate-900 truncate">
+                            <FileText className="h-4 w-4 text-[#084C5C] dark:text-teal-300 shrink-0" />
+                            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
                               {r.title}
                             </p>
                             <button
@@ -683,14 +681,14 @@ export function StudyMaterialsManager({
                               onClick={() => void handleToggleResourcePublish(r)}
                               className={`rounded px-2 py-0.5 text-[11px] font-semibold cursor-pointer ${
                                 r.is_published
-                                  ? "bg-emerald-50 text-emerald-800"
-                                  : "bg-slate-100 text-slate-600"
+                                  ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+                                  : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
                               }`}
                             >
                               {r.is_published ? "Published" : "Unpublished"}
                             </button>
                           </div>
-                          <p className="mt-1 text-xs text-slate-500">
+                          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                             {RESOURCE_TYPES.find((t) => t.value === r.resource_type)?.label}
                             {r.file_name ? ` · ${r.file_name}` : ""}
                           </p>
@@ -702,7 +700,7 @@ export function StudyMaterialsManager({
                               href={`/api/resources/${r.id}/file`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 rounded border border-slate-300 px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100"
+                              className="inline-flex items-center gap-1 rounded border border-slate-300 px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-[#162739]"
                             >
                               <Eye className="h-3.5 w-3.5" />
                               Preview
@@ -711,7 +709,7 @@ export function StudyMaterialsManager({
                           <button
                             type="button"
                             onClick={() => startEditResource(r)}
-                            className="inline-flex items-center gap-1 rounded border border-blue-200 px-2.5 py-1 font-semibold text-[#1E40AF] hover:bg-blue-50 cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded border border-teal-200 px-2.5 py-1 font-semibold text-[#084C5C] hover:bg-teal-50 dark:border-teal-800 dark:text-teal-300 dark:hover:bg-teal-950/50 cursor-pointer"
                           >
                             <Pencil className="h-3.5 w-3.5" />
                             Edit
@@ -719,7 +717,7 @@ export function StudyMaterialsManager({
                           <button
                             type="button"
                             onClick={() => void handleDeleteResource(r.id)}
-                            className="inline-flex items-center gap-1 rounded border border-red-200 px-2.5 py-1 font-semibold text-[#C81E2B] hover:bg-red-50 cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded border border-red-200 px-2.5 py-1 font-semibold text-[#9E142C] hover:bg-red-50 dark:border-rose-800 dark:text-rose-400 dark:hover:bg-rose-950/50 cursor-pointer"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                             Delete

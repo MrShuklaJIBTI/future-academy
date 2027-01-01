@@ -1,21 +1,37 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
   --foreground: #0f172a;
-  --navy: #0b1f44;
-  --royal: #1e40af;
-  --accent-red: #c81e2b;
+  --brand-primary: #084c5c;
+  --brand-secondary: #0a687c;
+  --brand-crimson: #9e142c;
+  --brand-crimson-hover: #7f0f23;
+  --brand-gold: #d98218;
   --surface: #f8fafc;
   --border: #e2e8f0;
+}
+
+.dark {
+  --background: #09111a;
+  --foreground: #f1f5f9;
+  --brand-primary: #1496ad;
+  --brand-secondary: #22b2ca;
+  --brand-crimson: #e03a55;
+  --brand-crimson-hover: #c82843;
+  --brand-gold: #f0a53a;
+  --surface: #111d2b;
+  --border: #1e3246;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-navy: var(--navy);
-  --color-royal: var(--royal);
-  --color-accent-red: var(--accent-red);
+  --color-navy: var(--brand-primary);
+  --color-royal: var(--brand-secondary);
+  --color-accent-red: var(--brand-crimson);
   --color-surface: var(--surface);
   --color-border: var(--border);
   --font-sans: var(--font-jakarta-sans), system-ui, -apple-system, sans-serif;
@@ -24,6 +40,11 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 body {
@@ -32,8 +53,11 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Accessible focus ring across all interactive elements */
 :focus-visible {
-  outline: 2px solid #1e40af;
+  outline: 2px solid #0a687c;
   outline-offset: 2px;
+}
+
+html.dark :focus-visible {
+  outline-color: #38bdf8;
 }

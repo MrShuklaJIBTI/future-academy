@@ -20,8 +20,10 @@ export default async function AdminAccountsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#0B1F44]">Administrator Accounts</h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <h1 className="text-2xl font-bold text-[#084C5C] dark:text-teal-300">
+          Administrator Accounts
+        </h1>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
           Securely add or manage co-administrators for FUTURE ACADEMY without exposing a
           public registration page.
         </p>

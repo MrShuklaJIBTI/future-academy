@@ -13,6 +13,9 @@ function toLocalDateTimeInput(iso: string | null): string {
   return local.toISOString().slice(0, 16);
 }
 
+const INPUT_CLASS =
+  "w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-[#0D1824] dark:text-slate-100";
+
 export function AnnouncementsManager({
   initialAnnouncements,
 }: {
@@ -141,20 +144,20 @@ export function AnnouncementsManager({
 
   return (
     <div className="grid gap-6 lg:grid-cols-12">
-      <div className="lg:col-span-5 rounded-lg border border-slate-200 bg-white p-5 self-start">
-        <h2 className="text-lg font-bold text-[#0B1F44]">
+      <div className="lg:col-span-5 rounded-lg border border-slate-200 bg-white p-5 self-start dark:border-slate-800 dark:bg-[#111D2B]">
+        <h2 className="text-lg font-bold text-[#084C5C] dark:text-teal-300">
           {editingId ? "Edit Notice" : "Publish New Notice"}
         </h2>
 
         {errorMessage && (
-          <div className="mt-3 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-900">
+          <div className="mt-3 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-900 dark:border-red-800 dark:bg-red-950/50 dark:text-red-200">
             {errorMessage}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
               Notice Title
             </label>
             <input
@@ -163,19 +166,19 @@ export function AnnouncementsManager({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g., Republic Day Holiday Notice"
-              className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+              className={INPUT_CLASS}
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Category
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as AnnouncementCategory)}
-                className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm"
+                className={INPUT_CLASS}
               >
                 <option value="holiday">Holiday</option>
                 <option value="general">General</option>
@@ -184,12 +187,12 @@ export function AnnouncementsManager({
               </select>
             </div>
             <div className="flex items-end pb-2">
-              <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-800 cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-800 dark:text-slate-200 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={isActive}
                   onChange={(e) => setIsActive(e.target.checked)}
-                  className="h-4 w-4 accent-[#1E40AF]"
+                  className="h-4 w-4 accent-[#084C5C]"
                 />
                 Active on Website
               </label>
@@ -197,7 +200,7 @@ export function AnnouncementsManager({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
               Message Content
             </label>
             <textarea
@@ -206,31 +209,31 @@ export function AnnouncementsManager({
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder="Enter notice details..."
-              className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+              className={INPUT_CLASS}
             />
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Publish Date &amp; Time
               </label>
               <input
                 type="datetime-local"
                 value={publishedAt}
                 onChange={(e) => setPublishedAt(e.target.value)}
-                className="w-full rounded-md border border-slate-300 px-3 py-2 text-xs"
+                className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-[#0D1824] dark:text-slate-100"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Expiry Date (Optional)
               </label>
               <input
                 type="datetime-local"
                 value={expiresAt}
                 onChange={(e) => setExpiresAt(e.target.value)}
-                className="w-full rounded-md border border-slate-300 px-3 py-2 text-xs"
+                className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-[#0D1824] dark:text-slate-100"
               />
             </div>
           </div>
@@ -239,7 +242,7 @@ export function AnnouncementsManager({
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-[#0B1F44] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1E40AF] disabled:opacity-60 cursor-pointer"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-[#084C5C] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0A687C] disabled:opacity-60 cursor-pointer"
             >
               {saving ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -252,7 +255,7 @@ export function AnnouncementsManager({
               <button
                 type="button"
                 onClick={resetForm}
-                className="rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                className="rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-[#162739] cursor-pointer"
               >
                 Cancel
               </button>
@@ -263,18 +266,18 @@ export function AnnouncementsManager({
 
       <div className="lg:col-span-7 space-y-3">
         {items.length === 0 ? (
-          <div className="rounded-lg border border-slate-200 bg-white p-6 text-sm text-slate-500">
+          <div className="rounded-lg border border-slate-200 bg-white p-6 text-sm text-slate-500 dark:border-slate-800 dark:bg-[#111D2B] dark:text-slate-400">
             No announcements published yet.
           </div>
         ) : (
           items.map((item) => (
             <article
               key={item.id}
-              className="rounded-lg border border-slate-200 bg-white p-5 space-y-2"
+              className="rounded-lg border border-slate-200 bg-white p-5 space-y-2 dark:border-slate-800 dark:bg-[#111D2B]"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="rounded bg-blue-50 px-2 py-0.5 text-xs font-semibold uppercase text-[#1E40AF]">
+                  <span className="rounded bg-teal-50 px-2 py-0.5 text-xs font-semibold uppercase text-[#084C5C] dark:bg-teal-950/60 dark:text-teal-300">
                     {item.category}
                   </span>
                   <button
@@ -282,8 +285,8 @@ export function AnnouncementsManager({
                     onClick={() => void handleToggleActive(item)}
                     className={`rounded px-2 py-0.5 text-xs font-semibold cursor-pointer ${
                       item.is_active
-                        ? "bg-emerald-50 text-emerald-800"
-                        : "bg-slate-100 text-slate-600"
+                        ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+                        : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
                     }`}
                   >
                     {item.is_active ? "Active" : "Inactive"}
@@ -294,7 +297,7 @@ export function AnnouncementsManager({
                   <button
                     type="button"
                     onClick={() => startEdit(item)}
-                    className="inline-flex items-center gap-1 font-semibold text-[#1E40AF] hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1 font-semibold text-[#084C5C] hover:underline dark:text-teal-300 cursor-pointer"
                   >
                     <Pencil className="h-3.5 w-3.5" />
                     Edit
@@ -302,7 +305,7 @@ export function AnnouncementsManager({
                   <button
                     type="button"
                     onClick={() => void handleDelete(item.id)}
-                    className="inline-flex items-center gap-1 font-semibold text-[#C81E2B] hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1 font-semibold text-[#9E142C] hover:underline dark:text-rose-400 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Delete
@@ -310,9 +313,13 @@ export function AnnouncementsManager({
                 </div>
               </div>
 
-              <h3 className="text-base font-bold text-[#0B1F44]">{item.title}</h3>
-              <p className="text-sm text-slate-700 whitespace-pre-line">{item.content}</p>
-              <p className="text-xs text-slate-500">
+              <h3 className="text-base font-bold text-[#084C5C] dark:text-teal-300">
+                {item.title}
+              </h3>
+              <p className="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-line">
+                {item.content}
+              </p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Publish: {new Date(item.published_at).toLocaleString("en-IN")}
                 {item.expires_at
                   ? ` · Expires: ${new Date(item.expires_at).toLocaleString("en-IN")}`

@@ -32,7 +32,7 @@ async function TestPageContent({
   return (
     <>
       <SiteHeader academyName={settings.academy_name} logoUrl={settings.logo_url} />
-      <main id="main-content" className="flex-1 bg-slate-50 py-8 sm:py-10">
+      <main id="main-content" className="flex-1 bg-slate-50 py-8 sm:py-10 dark:bg-[#0D1824]">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <TestRunnerClient testInfo={testInfo} />
         </div>
@@ -48,8 +48,8 @@ export default function SingleTestPage(context: {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-slate-50 p-8">
-          <div className="mx-auto max-w-5xl h-80 animate-pulse rounded-lg bg-slate-200" />
+        <div className="min-h-screen bg-slate-50 dark:bg-[#0D1824] p-8">
+          <div className="mx-auto max-w-5xl h-80 animate-pulse rounded-lg bg-slate-200 dark:bg-slate-800" />
         </div>
       }
     >

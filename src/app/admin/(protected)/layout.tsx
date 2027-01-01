@@ -15,8 +15,8 @@ export default function ProtectedAdminLayout({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
-          <div className="text-sm font-medium text-slate-600">
+        <div className="min-h-screen bg-slate-50 dark:bg-[#09111A] flex items-center justify-center p-6">
+          <div className="text-sm font-medium text-slate-600 dark:text-slate-300">
             Verifying administrator session...
           </div>
         </div>
