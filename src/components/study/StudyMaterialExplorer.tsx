@@ -11,6 +11,7 @@ import {
   Search,
   X,
 } from "lucide-react";
+import { NcertBooksModalButton } from "@/components/study/NcertBooksModalButton";
 import type {
   AcademyClass,
   Chapter,
@@ -135,15 +136,7 @@ export function StudyMaterialExplorer({
               redistributed here.
             </p>
           </div>
-          <a
-            href="https://ncert.nic.in/textbook.php"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[#084C5C] bg-white px-4 py-2 text-sm font-semibold text-[#084C5C] transition-colors hover:bg-teal-50 dark:border-teal-500 dark:bg-[#111D2B] dark:text-teal-300 dark:hover:bg-[#182A3D]"
-          >
-            Official NCERT Textbooks
-            <ExternalLink className="h-4 w-4" />
-          </a>
+          <NcertBooksModalButton label="NCERT Books (Chapter PDF)" variant="outline" />
         </div>
       </div>
 

@@ -26,6 +26,7 @@ import { normalizeWhatsAppDigits } from "@/lib/utils/whatsapp";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { AdmissionEnquiryForm } from "@/components/enquiry/AdmissionEnquiryForm";
+import { NcertBooksModalButton } from "@/components/study/NcertBooksModalButton";
 
 const COURSE_COVERAGE = [
   {
@@ -292,7 +293,7 @@ async function HomePortalContent() {
                     </li>
                   </ul>
                 </div>
-                <div className="mt-6">
+                <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     href="/study-materials"
                     className="inline-flex items-center gap-2 rounded-md bg-[#084C5C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0A687C]"
@@ -300,6 +301,7 @@ async function HomePortalContent() {
                     Browse Study Materials
                     <ArrowRight className="h-4 w-4" />
                   </Link>
+                  <NcertBooksModalButton label="NCERT Books (Chapter PDF)" variant="outline" />
                 </div>
               </div>
 
